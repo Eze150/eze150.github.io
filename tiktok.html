@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectando TikTok</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<h1>Conectando TikTok…</h1>
+<p id="msg" class="sub">Un momento, te llevo de vuelta a tu sistema de publicación.</p>
+<script>
+  // TikTok vuelve acá con ?code=...&state=... y lo pasamos al n8n de la PC del creador.
+  var q = new URLSearchParams(location.search);
+  var msg = document.getElementById('msg');
+  if (q.get('code')) {
+    location.replace('http://localhost:5678/webhook/tiktok-conectar?' + q.toString());
+  } else if (q.get('error')) {
+    msg.textContent = 'TikTok devolvió un error: ' + (q.get('error_description') || q.get('error'));
+  } else {
+    msg.textContent = 'Esta página solo se usa para conectar la cuenta de TikTok de Mentalidad Matemática.';
+  }
+</script>
+</main>
+</body>
+</html>
